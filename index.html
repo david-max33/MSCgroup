@@ -1,0 +1,1019 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSmart - Waste Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f3f7f3;
+    color: #263a30;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background: #173e31;
+    color: white;
+    padding: 25px 16px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: #6ee7a2;
+}
+
+.tagline {
+    color: #a9c6b5;
+    font-size: 11px;
+    margin-bottom: 40px;
+}
+
+.menu-title {
+    color: #91ae9c;
+    font-size: 11px;
+    margin: 22px 10px 12px;
+    letter-spacing: 1px;
+}
+
+.menu {
+    padding: 13px;
+    border-radius: 9px;
+    margin-bottom: 6px;
+    color: #c2d5c9;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.menu:hover, .menu.active {
+    background: #285b45;
+    color: white;
+}
+
+.menu.active {
+    border-left: 4px solid #62dc91;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+header {
+    background: white;
+    padding: 21px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e6eee8;
+}
+
+header h2 {
+    font-size: 21px;
+}
+
+header p {
+    color: #8b9a90;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.admin {
+    background: #e3f6e9;
+    color: #24824c;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.content {
+    padding: 28px;
+}
+
+.banner {
+    background: linear-gradient(120deg, #17633f, #39a76a);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    color: #d8f5df;
+    font-size: 14px;
+}
+
+.banner-icon {
+    font-size: 65px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 21px;
+    border-radius: 13px;
+    border: 1px solid #e5ede7;
+}
+
+.card-icon {
+    font-size: 26px;
+}
+
+.card h2 {
+    font-size: 29px;
+    margin-top: 13px;
+}
+
+.card p {
+    color: #87968b;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.green { color: #26995b; }
+.orange { color: #e59b35; }
+.red { color: #df5959; }
+.blue { color: #3984c9; }
+
+.section {
+    background: white;
+    padding: 24px;
+    border: 1px solid #e5ede7;
+    border-radius: 13px;
+    margin-bottom: 24px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    gap: 12px;
+}
+
+.section-title p {
+    color: #89988e;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+button {
+    background: #27995a;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #187b43;
+}
+
+.light-btn {
+    background: #e5f5e9;
+    color: #25824c;
+}
+
+.stop-btn {
+    background: #ffe8e8;
+    color: #c34c4c;
+}
+
+input, select {
+    padding: 11px;
+    border: 1px solid #dce7de;
+    border-radius: 8px;
+    outline: none;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 570px;
+}
+
+th {
+    background: #f5f8f5;
+    text-align: left;
+    padding: 14px;
+    color: #839187;
+    font-size: 12px;
+}
+
+td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #edf1ed;
+    font-size: 13px;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.normal {
+    background: #e1f5e8;
+    color: #25834c;
+}
+
+.warning {
+    background: #fff2d9;
+    color: #bd8121;
+}
+
+.danger {
+    background: #ffe6e6;
+    color: #ce4848;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+}
+
+.bin-item {
+    margin-bottom: 22px;
+}
+
+.bin-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.bar {
+    height: 10px;
+    background: #edf1ed;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 20px;
+    background: #39a76a;
+}
+
+.fill.yellow {
+    background: #efa83f;
+}
+
+.fill.red-fill {
+    background: #e45c5c;
+}
+
+.recycle-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf1ed;
+    font-size: 14px;
+}
+
+.recycle-item strong {
+    color: #27995a;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background: white;
+    padding: 27px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 410px;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+}
+
+.modal-box input, .modal-box select {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.audio-panel {
+    background: #f1faf3;
+    border: 1px solid #d9efdf;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.audio-panel h3 {
+    margin-bottom: 8px;
+}
+
+.audio-panel p {
+    font-size: 13px;
+    color: #788a7c;
+    margin-bottom: 16px;
+}
+
+.audio-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.audio-status {
+    margin-top: 15px;
+    color: #25834c;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media(max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 6px;
+    }
+
+    .logo {
+        font-size: 17px;
+        text-align: center;
+    }
+
+    .logo span, .tagline, .menu-title {
+        display: none;
+    }
+
+    .menu {
+        font-size: 10px;
+        text-align: center;
+        padding: 13px 3px;
+    }
+
+    header, .content {
+        padding: 17px;
+    }
+
+    .banner h1 {
+        font-size: 20px;
+    }
+
+    .banner-icon {
+        display: none;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card h2 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">♻ Eco<span>Smart</span></div>
+    <div class="tagline">SMART WASTE MANAGEMENT</div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <div class="menu active" onclick="openPage('dashboard',this)">▦ Dashboard</div>
+    <div class="menu" onclick="openPage('dustbins',this)">▤ Smart Dustbins</div>
+    <div class="menu" onclick="openPage('collection',this)">🚛 Waste Collection</div>
+    <div class="menu" onclick="openPage('segregation',this)">♻ Waste Segregation</div>
+    <div class="menu" onclick="openPage('recycling',this)">🌱 Recycling</div>
+
+    <div class="menu-title">MANAGEMENT</div>
+
+    <div class="menu" onclick="openPage('reports',this)">▥ Reports</div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<header>
+    <div>
+        <h2 id="heading">Dashboard</h2>
+        <p>Smart Waste Management System</p>
+    </div>
+    <div class="admin">● Admin Panel</div>
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+    <div class="banner">
+        <div>
+            <h1>Make Every City Cleaner 🌱</h1>
+            <p>Monitor smart dustbins, optimize waste collection and promote recycling.</p>
+        </div>
+        <div class="banner-icon">♻️</div>
+    </div>
+
+    <div class="stats">
+        <div class="card">
+            <div class="card-icon green">🗑️</div>
+            <h2 id="totalBins">120</h2>
+            <p>Total Smart Dustbins</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon orange">⚠️</div>
+            <h2 id="fullBins">18</h2>
+            <p>Dustbins Need Collection</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon blue">🚛</div>
+            <h2>8</h2>
+            <p>Collection Vehicles</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon green">♻️</div>
+            <h2>2.4 Tons</h2>
+            <p>Waste Recycled Today</p>
+        </div>
+    </div>
+
+    <!-- AUDIO ANNOUNCEMENT -->
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>🔊 Waste Collection Announcement</h3>
+                <p>Play the municipal waste collection vehicle announcement.</p>
+            </div>
+            <span class="status normal">Audio System</span>
+        </div>
+
+        <div class="audio-panel">
+            <h3>🚛 Gadi Wala Announcement</h3>
+            <p>"Gadi wala aaya, ghar se kachara nikaal!"</p>
+
+            <div class="audio-buttons">
+                <button onclick="playAnnouncement()">▶ Play Announcement</button>
+                <button class="stop-btn" onclick="stopAnnouncement()">■ Stop Audio</button>
+            </div>
+
+            <div class="audio-status" id="audioStatus">
+                ● Announcement ready
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio file: keep announcement.mp3 in the same folder as index.html -->
+    <audio id="announcement" preload="auto">
+        <source src="announcement.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- DUSTBIN MONITORING -->
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Smart Dustbin Monitoring</h3>
+                <p>Monitor waste fill levels across different locations</p>
+            </div>
+            <button onclick="openPage('dustbins',document.querySelectorAll('.menu')[1])">
+                View All Dustbins
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DUSTBIN ID</th>
+                        <th>LOCATION</th>
+                        <th>WASTE TYPE</th>
+                        <th>FILL LEVEL</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody id="dashboardBins"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="grid">
+
+        <div class="section">
+            <div class="section-title">
+                <div>
+                    <h3>Collection Status</h3>
+                    <p>Today's waste collection activities</p>
+                </div>
+            </div>
+
+            <div class="bin-item">
+                <div class="bin-info">
+                    <span>Collected Waste</span>
+                    <strong>75%</strong>
+                </div>
+                <div class="bar">
+                    <div class="fill" style="width:75%"></div>
+                </div>
+            </div>
+
+            <div class="bin-item">
+                <div class="bin-info">
+                    <span>Pending Collection</span>
+                    <strong>25%</strong>
+                </div>
+                <div class="bar">
+                    <div class="fill yellow" style="width:25%"></div>
+                </div>
+            </div>
+
+            <div class="recycle-item">
+                <span>Completed Routes</span>
+                <strong>6 / 8</strong>
+            </div>
+
+            <div class="recycle-item">
+                <span>Vehicles Active</span>
+                <strong>8</strong>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">
+                <div>
+                    <h3>Waste Segregation</h3>
+                    <p>Category-wise waste distribution</p>
+                </div>
+            </div>
+
+            <div class="recycle-item">
+                <span>🟢 Organic Waste</span>
+                <strong>45%</strong>
+            </div>
+
+            <div class="recycle-item">
+                <span>🔵 Recyclable Waste</span>
+                <strong>35%</strong>
+            </div>
+
+            <div class="recycle-item">
+                <span>🔴 Non-Recyclable Waste</span>
+                <strong>20%</strong>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SMART DUSTBINS -->
+<section class="page" id="dustbins">
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Smart Dustbin Management</h3>
+                <p>Monitor and manage connected dustbins</p>
+            </div>
+            <button onclick="openBinModal()">+ Add Dustbin</button>
+        </div>
+
+        <input id="binSearch" placeholder="Search by ID or location..."
+            oninput="renderBins(this.value)" style="width:100%;max-width:300px;margin-bottom:20px">
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>BIN ID</th>
+                        <th>LOCATION</th>
+                        <th>WASTE TYPE</th>
+                        <th>FILL LEVEL</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="allBins"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="page" id="collection">
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Waste Collection Management</h3>
+                <p>Manage collection schedules and vehicle operations</p>
+            </div>
+            <button onclick="playAnnouncement()">🔊 Play Vehicle Announcement</button>
+        </div>
+
+        <div class="stats">
+            <div class="card"><h2>8</h2><p>Total Vehicles</p></div>
+            <div class="card"><h2 class="green">6</h2><p>Active Vehicles</p></div>
+            <div class="card"><h2 class="orange">2</h2><p>Pending Routes</p></div>
+            <div class="card"><h2>24</h2><p>Collection Points</p></div>
+        </div>
+
+        <h3>Collection Schedule</h3>
+
+        <div class="recycle-item">
+            <span>🚛 Route 01 - City Centre</span>
+            <strong class="green">Completed</strong>
+        </div>
+        <div class="recycle-item">
+            <span>🚛 Route 02 - Residential Area</span>
+            <strong class="green">Completed</strong>
+        </div>
+        <div class="recycle-item">
+            <span>🚛 Route 03 - Market Area</span>
+            <strong class="orange">In Progress</strong>
+        </div>
+        <div class="recycle-item">
+            <span>🚛 Route 04 - Industrial Area</span>
+            <strong class="orange">Pending</strong>
+        </div>
+    </div>
+</section>
+
+<!-- SEGREGATION -->
+<section class="page" id="segregation">
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Waste Segregation</h3>
+                <p>Classification of waste for proper disposal and recycling</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="card">
+                <div class="card-icon green">🍃</div>
+                <h2>45%</h2>
+                <p>Organic Waste</p>
+            </div>
+            <div class="card">
+                <div class="card-icon blue">♻️</div>
+                <h2>35%</h2>
+                <p>Recyclable Waste</p>
+            </div>
+            <div class="card">
+                <div class="card-icon red">🗑️</div>
+                <h2>20%</h2>
+                <p>Non-Recyclable Waste</p>
+            </div>
+        </div>
+
+        <div class="recycle-item">
+            <span>🍃 Organic Waste → Composting</span>
+            <strong>45%</strong>
+        </div>
+        <div class="recycle-item">
+            <span>📦 Plastic & Paper → Recycling</span>
+            <strong>35%</strong>
+        </div>
+        <div class="recycle-item">
+            <span>🗑️ Other Waste → Safe Disposal</span>
+            <strong>20%</strong>
+        </div>
+    </div>
+</section>
+
+<!-- RECYCLING -->
+<section class="page" id="recycling">
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>Recycling Management</h3>
+                <p>Track recyclable materials and environmental impact</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div class="card"><h2>2.4 Tons</h2><p>Recycled Today</p></div>
+            <div class="card"><h2>18 Tons</h2><p>Recycled This Month</p></div>
+            <div class="card"><h2>35%</h2><p>Recycling Rate</p></div>
+            <div class="card"><h2>12</h2><p>Recycling Partners</p></div>
+        </div>
+
+        <h3>Material Recovery</h3>
+
+        <div class="recycle-item"><span>📄 Paper</span><strong>850 kg</strong></div>
+        <div class="recycle-item"><span>🥤 Plastic</span><strong>650 kg</strong></div>
+        <div class="recycle-item"><span>🥫 Metal</span><strong>450 kg</strong></div>
+        <div class="recycle-item"><span>🍃 Organic Waste</span><strong>450 kg</strong></div>
+    </div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="reports">
+    <div class="section">
+        <div class="section-title">
+            <div>
+                <h3>System Reports</h3>
+                <p>Overall waste management performance</p>
+            </div>
+            <button onclick="window.print()">Print Report</button>
+        </div>
+
+        <div class="stats">
+            <div class="card"><h2>120</h2><p>Dustbins Installed</p></div>
+            <div class="card"><h2>2.4 Tons</h2><p>Waste Recycled Today</p></div>
+            <div class="card"><h2>75%</h2><p>Collection Completion</p></div>
+            <div class="card"><h2>8</h2><p>Collection Vehicles</p></div>
+        </div>
+
+        <p style="color:#829187;font-size:13px">
+            All displayed statistics are sample data for academic demonstration.
+        </p>
+    </div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- ADD DUSTBIN MODAL -->
+<div class="modal" id="binModal">
+    <div class="modal-box">
+        <h2>Add New Smart Dustbin</h2>
+
+        <input id="binLocation" placeholder="Enter location">
+
+        <select id="binType">
+            <option value="">Select Waste Type</option>
+            <option>Organic</option>
+            <option>Recyclable</option>
+            <option>Non-Recyclable</option>
+        </select>
+
+        <input id="binLevel" type="number" min="0" max="100"
+            placeholder="Fill Level (0-100%)">
+
+        <div class="actions">
+            <button class="light-btn" onclick="closeBinModal()">Cancel</button>
+            <button onclick="addBin()">Add Dustbin</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+// NAVIGATION
+function openPage(id, element) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".menu").forEach(menu => {
+        menu.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    const titles = {
+        dashboard: "Dashboard",
+        dustbins: "Smart Dustbin Management",
+        collection: "Waste Collection",
+        segregation: "Waste Segregation",
+        recycling: "Recycling Management",
+        reports: "System Reports"
+    };
+
+    document.getElementById("heading").textContent = titles[id];
+}
+
+// AUDIO ANNOUNCEMENT
+const audio = document.getElementById("announcement");
+const audioStatus = document.getElementById("audioStatus");
+
+function playAnnouncement() {
+    audio.currentTime = 0;
+
+    audio.play()
+        .then(() => {
+            audioStatus.textContent = "🔊 Announcement is playing...";
+        })
+        .catch(() => {
+            audioStatus.textContent =
+                "⚠️ Audio unavailable. Check announcement.mp3 file.";
+        });
+}
+
+function stopAnnouncement() {
+    audio.pause();
+    audio.currentTime = 0;
+    audioStatus.textContent = "■ Announcement stopped";
+}
+
+audio.addEventListener("ended", () => {
+    audioStatus.textContent = "✓ Announcement completed";
+});
+
+// SAMPLE DUSTBIN DATA
+let bins = [
+    {id:"BIN-101", location:"City Centre", type:"Organic", level:85},
+    {id:"BIN-102", location:"Main Market", type:"Recyclable", level:45},
+    {id:"BIN-103", location:"Residential Area", type:"Organic", level:95},
+    {id:"BIN-104", location:"School Area", type:"Non-Recyclable", level:25},
+    {id:"BIN-105", location:"Industrial Area", type:"Recyclable", level:72},
+    {id:"BIN-106", location:"Park Road", type:"Organic", level:15}
+];
+
+// STATUS
+function getStatus(level) {
+    if(level >= 80) {
+        return `<span class="status danger">Full - Collect Now</span>`;
+    }
+
+    if(level >= 60) {
+        return `<span class="status warning">Almost Full</span>`;
+    }
+
+    return `<span class="status normal">Normal</span>`;
+}
+
+// RENDER DUSTBINS
+function renderBins(search = "") {
+    let filtered = bins.filter(bin =>
+        bin.id.toLowerCase().includes(search.toLowerCase()) ||
+        bin.location.toLowerCase().includes(search.toLowerCase())
+    );
+
+    let rows = "";
+
+    filtered.forEach(bin => {
+        rows += `
+        <tr>
+            <td><strong>${bin.id}</strong></td>
+            <td>${bin.location}</td>
+            <td>${bin.type}</td>
+            <td>${bin.level}%</td>
+            <td>${getStatus(bin.level)}</td>
+            <td>
+                <button onclick="collectBin('${bin.id}')">Collect</button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("allBins").innerHTML =
+        rows || `<tr><td colspan="6">No dustbins found</td></tr>`;
+
+    document.getElementById("dashboardBins").innerHTML =
+        bins.slice(0,5).map(bin => `
+        <tr>
+            <td>${bin.id}</td>
+            <td>${bin.location}</td>
+            <td>${bin.type}</td>
+            <td>${bin.level}%</td>
+            <td>${getStatus(bin.level)}</td>
+        </tr>`).join("");
+
+    document.getElementById("totalBins").textContent = 114 + bins.length;
+
+    document.getElementById("fullBins").textContent =
+        bins.filter(bin => bin.level >= 80).length + 12;
+}
+
+// COLLECT BIN
+function collectBin(id) {
+    const bin = bins.find(b => b.id === id);
+    if(!bin) return;
+
+    bin.level = 0;
+    renderBins(document.getElementById("binSearch").value);
+
+    alert(id + " has been marked as collected!");
+}
+
+// MODAL
+function openBinModal() {
+    document.getElementById("binModal").classList.add("show");
+}
+
+function closeBinModal() {
+    document.getElementById("binModal").classList.remove("show");
+}
+
+// ADD DUSTBIN
+function addBin() {
+    const location = document.getElementById("binLocation").value.trim();
+    const type = document.getElementById("binType").value;
+    const levelInput = document.getElementById("binLevel").value;
+    const level = Number(levelInput);
+
+    if(!location || !type || levelInput === "" ||
+       !Number.isInteger(level) || level < 0 || level > 100) {
+        alert("Please enter valid details. Fill level must be 0-100.");
+        return;
+    }
+
+    bins.push({
+        id: "BIN-" + (101 + bins.length),
+        location: location,
+        type: type,
+        level: level
+    });
+
+    renderBins();
+
+    document.getElementById("binLocation").value = "";
+    document.getElementById("binType").value = "";
+    document.getElementById("binLevel").value = "";
+
+    closeBinModal();
+    alert("New smart dustbin added successfully!");
+}
+
+// INITIALIZE
+renderBins();
+
+</script>
+
+</body>
+</html>
